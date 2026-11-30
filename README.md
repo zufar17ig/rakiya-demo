@@ -12,7 +12,9 @@ Local shops and event organisers need short-notice help. Students and casual wor
 
 The phone app lives in [`mobile/`](mobile/). It can be installed as an APK and used on its own. Six fictional sample jobs are already on the phone. You can create an employer, post a real test job, sign out, create a worker, apply, accept, and confirm the shift. Nothing is uploaded, and a second phone will not see those accounts. No SMS, WhatsApp message, or payment is sent.
 
-Download the newest APK from the [Android APK workflow](https://github.com/zufar17ig/rakiya-demo/actions/workflows/android-apk.yml) (the `rakiya-android` artifact; unzip it and install `rakiya.apk`). On the phone, open the file and allow installation if Android asks. The first screen is the job list, not a setup form. The gear icon is where on-phone data can be erased.
+Download the install file directly: **[rakiya.apk](https://github.com/zufar17ig/rakiya-demo/raw/cursor/android-apk-d6ab/rakiya.apk)**. On the phone, open that link, then open the downloaded file and allow installation if Android asks. The first screen is the job list, not a setup form. The gear icon is where on-phone data can be erased.
+
+The same file is also rebuilt by the [Android APK workflow](https://github.com/zufar17ig/rakiya-demo/actions/workflows/android-apk.yml).
 
 This preview APK is signed with Android's public debug key so it can be rebuilt and reinstalled. It is not the key a Play Store app would use.
 
