@@ -39,3 +39,9 @@ This verification is evidence of local software behavior, not user adoption, emp
 Dependency advisories: https://github.com/advisories/GHSA-3g3m-2fjr-6pw4 and https://github.com/advisories/GHSA-g3hv-75wg-m249 .
 
 - Expo Router now owns main-screen navigation; TypeScript and ESLint checks pass without warnings.
+
+## Installable Android preview — 2026-11-30
+
+- The phone app can run the hiring loop on the device itself. Sample listings stay fictional. Accounts created there are not uploaded and are not visible on another phone.
+- `mobile/scripts/build-apk.mjs` and the Android APK GitHub workflow produce a release APK with the JavaScript included. It is signed with Android's public debug key so it can be installed for testing. That key is not a Play upload key.
+- The computer server, SMS, payments, admin dispute resolution, and iPhone packaging are unchanged. Dependency advisories above are still open. This preview is not a store submission.
