@@ -8,6 +8,14 @@
 
 Local shops and event organisers need short-notice help. Students and casual workers want flexible opportunities close to home. Rakiya brings both sides into one clear journey—from discovering a nearby job to confirming what happened after the shift.
 
+## Install it on an Android phone
+
+The phone app lives in [`mobile/`](mobile/). It can be installed as an APK and used on its own. Six fictional sample jobs are already on the phone. You can create an employer, post a real test job, sign out, create a worker, apply, accept, and confirm the shift. Nothing is uploaded, and a second phone will not see those accounts. No SMS, WhatsApp message, or payment is sent.
+
+Download the newest APK from the [Android APK workflow](https://github.com/zufar17ig/rakiya-demo/actions/workflows/android-apk.yml) (the `rakiya-android` artifact; unzip it and install `rakiya.apk`). On the phone, open the file and allow installation if Android asks. The first screen is the job list, not a setup form. The gear icon is where on-phone data can be erased.
+
+This preview APK is signed with Android's public debug key so it can be rebuilt and reinstalled. It is not the key a Play Store app would use.
+
 ## See the website
 
 [![Actual Rakiya website interface with fictional sample listings](docs/assets/web-desktop.png)](https://zufar17ig.github.io/rakiya-demo/demo/)
@@ -31,11 +39,11 @@ The public demo is read-only and uses fictional jobs. You can browse, search and
 
 ## Native mobile app
 
-The `mobile/` directory contains a **React Native / Expo** app with native controls, encrypted session storage, opt-in foreground location and the same marketplace backend.
+The `mobile/` directory contains a **React Native / Expo** app with native controls, encrypted session storage, and opt-in foreground location. On a phone it keeps the marketplace in the app itself. A computer running the Django server is optional, and only a development build can use a private HTTP address on the same Wi-Fi.
 
-**[Browse app source](mobile/) · [Test on a phone](mobile/README.md)**
+**[Browse app source](mobile/) · [How to build the APK](mobile/README.md)**
 
-Android and iOS code bundles have been validated. A physical Samsung A56/iPhone test and standalone APK/IPA releases are still pending. The phone image on the showcase is explicitly the mobile web interface, not a native-device screenshot.
+The installed APK is a release build with the JavaScript bundled inside, so the phone does not need the computer to stay on. iPhone packaging and a physical Samsung A56 test are still pending. The phone image on the showcase is the mobile website, not a photo of this APK.
 
 ## A complete hiring loop
 
@@ -52,6 +60,20 @@ The two-sided completion record captures what the parties report. It is not inde
 
 29 backend tests passed locally. The browser hiring journey was exercised at desktop and phone widths. Native bundles build for both platforms. [See automated checks](https://github.com/zufar17ig/rakiya-demo/actions) and the [detailed build status](docs/BUILD_STATUS.md).
 
+## What is in this repository
+
+| Folder | What it is |
+| --- | --- |
+| `mobile/` | The Android and iPhone app. This is the source that becomes the APK. |
+| `market/`, `config/`, `templates/`, `static/` | The computer website and its rules. SQLite, no cloud account. |
+| `mobile/scripts/build-apk.mjs` | Builds the installable APK on your computer. |
+| `.github/workflows/android-apk.yml` | Builds that same APK on GitHub and stores it for download. |
+| `.github/workflows/checks.yml` | Runs the automated tests. |
+| `docs/` | The public project page and the read-only website demo. |
+| `Rakiya.html` | The old pitch page. It is not the running app. |
+
+The generated `mobile/android/` project is created by `npx expo prebuild` when you build. It is not stored in git, so the app source and `mobile/app.json` stay the copy you edit. Do not commit keystores, `.env`, or `.local-secret`.
+
 ## Run locally
 
 ```powershell
@@ -66,7 +88,21 @@ Open `http://127.0.0.1:8000`. After setup, Windows users can double-click **Star
 
 ## Current stage & next steps
 
-This is a **development prototype**, not a launched employment service. Phone numbers and age declarations are not independently verified. SMS, WhatsApp automation and payment processing are not connected. Native dependency security findings, account recovery, production hosting, physical-device verification and real pilot validation remain release work. [Read the current limitations](docs/BUILD_STATUS.md).
+This is a **development prototype**, not a launched employment service. Phone numbers and age declarations are not independently verified. SMS, WhatsApp automation and payment processing are not connected. The APK works on one phone; it does not share jobs with other people. Native dependency security findings, account recovery, production hosting, physical-device verification and real pilot validation remain release work. [Read the current limitations](docs/BUILD_STATUS.md).
+
+### Before a Play Store release
+
+Google will not accept this preview APK. A store release still needs:
+
+- A [Google Play Console](https://play.google.com/console) developer account. Google charges a one-time registration fee (about US$25).
+- Your own private signing key, kept offline and never committed. Play App Signing can hold Google's copy. Losing the upload key can block updates. The debug key used by this APK cannot be uploaded.
+- An Android App Bundle (`.aab`), which Play requires, instead of this APK.
+- A public privacy-policy page. The app can ask for location and it stores names and phone numbers on the device.
+- The Play content-rating questionnaire, a data-safety form, store screenshots, and an 18+ age setting.
+- A hosted HTTPS server if accounts should work across phones. The website backend in this repo can be that server later; it is not deployed.
+- SMS or another real check for phone numbers, a way to recover a forgotten password, and a review of the Tamil wording.
+
+None of that has been purchased or submitted.
 
 ## Creator & acknowledgements
 

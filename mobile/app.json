@@ -12,6 +12,8 @@
     },
     "android": {
       "package": "com.rakiya.pilot",
+      "versionCode": 1,
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/rakiya-adaptive.png",
         "backgroundColor": "#4741A6"

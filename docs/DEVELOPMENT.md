@@ -4,7 +4,7 @@ A local-first, adults-only short-term work marketplace for a Gampaha pilot. Foun
 
 ## Native phone app
 
-The `mobile/` directory contains a React Native / Expo app targeting Android and iOS. It uses native controls and a separate bearer-authenticated API, with encrypted device session storage and opt-in foreground location. Start with the founder's Samsung A56 using Expo Go; see [the mobile instructions](../mobile/README.md). A standalone APK/IPA has not been built or signed. `Start phone backend.cmd` deliberately starts a private-LAN test backend on port 8001; `Start mobile app.cmd` serves the native preview QR. These require a trusted Wi-Fi network and the PC to stay running. They do not purchase hosting, enable billing, or publish to app stores.
+The `mobile/` directory contains a React Native / Expo app targeting Android and iOS. The installed Android APK keeps accounts and jobs on the phone, so it does not need the computer to stay on. It can still talk to this Django server from a development build. See [the mobile instructions](../mobile/README.md). `Start phone backend.cmd` starts a private-LAN test backend on port 8001; `Start mobile app.cmd` serves the native preview QR. Those two launchers need a trusted Wi-Fi network and the PC to stay running. They do not purchase hosting, enable billing, or publish to app stores. An iPhone package has not been signed.
 
 ## Status
 
